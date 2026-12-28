@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- 왼쪽 사이드바: 앱 이름·날짜, 진행률, 카테고리 필터, 데이터 도구 -->
+    <aside class="sidebar">
+      <header class="app-header">
+        <h1>할 일 관리</h1>
+        <p id="today" class="today"></p>
+      </header>
+
+      <!-- 진행률 영역 -->
+      <section id="progress" class="progress" aria-label="진행률"></section>
+
+      <!-- 카테고리 필터 (세로 탭) -->
+      <nav class="sidebar-section" aria-label="카테고리">
+        <h2 class="sidebar-label">카테고리</h2>
+        <div id="filters" class="filters" role="tablist" aria-label="카테고리 필터" aria-orientation="vertical"></div>
+      </nav>
+
+      <!-- 저장 방식 안내 + 내보내기/가져오기 -->
+      <footer class="app-footer">
+        <p>데이터는 이 브라우저에만 저장됩니다</p>
+        <div class="data-tools">
+          <button id="export-button" class="data-button" type="button">내보내기</button>
+          <button id="import-button" class="data-button" type="button">가져오기</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
+      </footer>
+    </aside>
+
+    <!-- 오른쪽 메인: 입력, 보기 전환, 목록/캘린더 -->
+    <main class="main">
+      <div class="main-header">
+        <!-- 입력 영역 -->
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <input id="todo-input" type="text" maxlength="100" placeholder="할 일을 입력하세요" aria-label="할 일 내용">
+          <select id="todo-category" aria-label="카테고리">
+            <option value="work">업무</option>
+            <option value="personal">개인</option>
+            <option value="study">공부</option>
+          </select>
+          <select id="todo-importance" aria-label="중요도" title="중요도">
+            <option value="high">중요도 상</option>
+            <option value="medium" selected>중요도 중</option>
+            <option value="low">중요도 하</option>
+          </select>
+          <input id="todo-due" type="date" aria-label="마감일 (비워 두면 마감일 없음)" title="마감일 (비워 두면 마감일 없음)">
+          <input id="todo-time" type="time" aria-label="시간 (선택, 마감일이 있을 때)" title="시간 (선택, 마감일이 있을 때)" disabled>
+          <button type="submit">추가</button>
+        </form>
+
+        <!-- 자동 분류 안내 + 보기 전환 + 완료 항목 삭제 -->
+        <div class="toolbar">
+          <p id="auto-category-hint" class="auto-hint" aria-live="polite"></p>
+          <div class="toolbar-actions">
+            <button id="clear-completed" class="clear-completed" type="button" disabled>완료 항목 삭제</button>
+            <div class="view-switch" role="group" aria-label="보기 방식">
+              <button type="button" class="view-button" data-view="list" aria-pressed="true">목록</button>
+              <button type="button" class="view-button" data-view="calendar" aria-pressed="false">캘린더</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 내용: 목록 보기는 목록만, 캘린더 보기는 달력 + 선택 날짜 목록 -->
+      <div class="content">
+        <section id="calendar" class="calendar" aria-label="마감일 캘린더" hidden></section>
+        <section class="list-panel" aria-label="할 일 목록">
+          <!-- 일과 묶음: 시간별 일상 일정을 저장해 두고 고른 날짜에 넣기 (캘린더 보기에서만) -->
+          <section id="routines" class="routines" aria-label="일과 묶음" hidden></section>
+          <ul id="todo-list" class="todo-list"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# 이전 대화 내보내기 파일 (저장소에 올리지 않음)
+2026-12-28-*.txt
+
+# Claude Code 개인 설정
+.claude/settings.local.json

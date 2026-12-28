@@ -1,0 +1,1184 @@
+/* 색 변수 (카테고리: 진한 색은 글자·막대, 연한 색은 배경) */
+:root {
+  --color-work: #2563eb;
+  --color-work-bg: #dbeafe;
+  --color-personal: #16a34a;
+  --color-personal-bg: #dcfce7;
+  --color-study: #ea580c;
+  --color-study-bg: #ffedd5;
+  /* 앱 대표 색: 카테고리 색과 겹치지 않는 남색 계열 */
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-focus-ring: rgba(99, 102, 241, 0.35);
+  --color-heading: #1e1b4b;
+  --shadow-card: 0 1px 3px rgba(30, 27, 75, 0.06), 0 4px 12px rgba(30, 27, 75, 0.04);
+  --color-danger: #dc2626;
+  /* 중요도 색 (상 빨강, 중 주황, 하 회색) */
+  --color-importance-high: #dc2626;
+  --color-importance-high-bg: #fee2e2;
+  --color-importance-medium: #c2410c;
+  --color-importance-medium-bg: #ffedd5;
+  --color-importance-low: #6b7280;
+  --color-importance-low-bg: #f3f4f6;
+  --color-border: #e0e7ff;
+  --color-input-border: #ccc;
+  --color-track: #e5e7eb;
+  --color-muted: #6b7280;
+  --color-faint: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 배경: 집중·정리 컨셉의 차분한 남색 → 하늘색 그라데이션 */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #eef2ff 0%, #f5f3ff 45%, #ecfeff 100%) fixed;
+  color: #222;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+}
+
+/* 600px 중앙 정렬 단일 컬럼 */
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* 헤더 */
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--color-heading);
+}
+
+/* 카테고리별 색 지정: 요소에 cat-* 클래스를 달면 --cat, --cat-bg로 씀 */
+.cat-all {
+  --cat: var(--color-primary);
+  --cat-bg: #e0e7ff;
+}
+
+.cat-work {
+  --cat: var(--color-work);
+  --cat-bg: var(--color-work-bg);
+}
+
+.cat-personal {
+  --cat: var(--color-personal);
+  --cat-bg: var(--color-personal-bg);
+}
+
+.cat-study {
+  --cat: var(--color-study);
+  --cat-bg: var(--color-study-bg);
+}
+
+.today {
+  margin: 4px 0 0;
+  color: #666;
+}
+
+/* 공통: 키보드 포커스 표시 */
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 공통: 텍스트 입력·선택 상자 */
+.todo-form input,
+.todo-form select,
+.edit-text,
+.edit-category,
+.edit-importance,
+.edit-due {
+  font: inherit;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.todo-form input:focus,
+.todo-form select:focus,
+.edit-text:focus,
+.edit-category:focus,
+.edit-importance:focus,
+.edit-due:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* 입력 영역 */
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.todo-form input,
+.todo-form select,
+.todo-form button {
+  padding: 10px 12px;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-form input[type="date"] {
+  flex: 0 0 auto;
+  color: #374151;
+}
+
+.todo-form button {
+  flex-shrink: 0;
+  font: inherit;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.todo-form button:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 자동 분류 안내 (입력 영역 바로 아래) */
+.auto-hint {
+  margin: -14px 0 16px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.auto-hint:empty {
+  display: none;
+}
+
+/* 진행률 영역 */
+.progress {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.progress-summary {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.progress-hint,
+.progress-celebrate {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.progress-hint {
+  color: var(--color-muted);
+}
+
+.progress-celebrate {
+  color: var(--color-personal);
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 10px;
+  background: var(--color-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+/* 카테고리별 작은 진행률 */
+.progress-categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.progress-category-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.progress-bar-small {
+  height: 6px;
+}
+
+.progress-work .progress-fill {
+  background: var(--color-work);
+}
+
+.progress-personal .progress-fill {
+  background: var(--color-personal);
+}
+
+.progress-study .progress-fill {
+  background: var(--color-study);
+}
+
+/* 필터 탭 + 보기 전환 줄 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 필터 탭 */
+.filters {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 보기 전환 (목록 / 캘린더) */
+.view-switch {
+  display: flex;
+  margin-bottom: 6px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-border);
+}
+
+.view-button {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.view-button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.filter-tab {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  margin-bottom: -1px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  color: #111827;
+}
+
+.filter-tab[aria-selected="true"] {
+  border-bottom-color: var(--cat, var(--color-primary));
+  color: var(--cat, #111827);
+  font-weight: 600;
+}
+
+/* 카테고리 탭 앞의 색 점 */
+.filter-tab:not(.cat-all)::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--cat);
+  vertical-align: middle;
+}
+
+.filter-tab[aria-selected="true"] .filter-count {
+  background: var(--cat-bg);
+  color: var(--cat);
+}
+
+.filter-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.filter-count {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+/* 캘린더 */
+.calendar {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.calendar-title {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  text-align: center;
+  color: var(--color-heading);
+}
+
+.calendar-nav {
+  font: inherit;
+  min-width: 34px;
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.calendar-nav:hover {
+  background: #f3f4f6;
+}
+
+/* 오늘 버튼은 오른쪽 끝, 이전·다음 달 버튼은 제목 양옆 */
+.calendar-nav[data-cal-action="today"] {
+  order: 1;
+  font-size: 13px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekday {
+  padding: 4px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.sunday {
+  color: var(--color-danger);
+}
+
+.saturday {
+  color: var(--color-work);
+}
+
+/* 공휴일: 날짜를 빨간색으로, 이름을 날짜 아래에 */
+.calendar-day.holiday {
+  color: var(--color-danger);
+}
+
+.calendar-holiday {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--color-danger);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.calendar-holiday-note {
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+/* 날짜 칸 */
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 4px;
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background: #f5f3ff;
+}
+
+.calendar-day.outside {
+  background: #fafafa;
+  opacity: 0.55;
+}
+
+.calendar-date {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.calendar-day.today .calendar-date {
+  display: inline-block;
+  align-self: flex-start;
+  min-width: 22px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+}
+
+.calendar-day.selected {
+  border: 2px solid var(--color-primary);
+  padding: 3px;
+  background: #eef2ff;
+}
+
+/* 마감이 지났는데 남은 할 일이 있는 날 */
+.calendar-day.overdue {
+  border-color: var(--color-danger);
+}
+
+.calendar-day.overdue.selected {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 1px;
+}
+
+.calendar-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* 할 일 칩: 카테고리 색 */
+.calendar-chip {
+  overflow: hidden;
+  padding: 0 4px;
+  border-left: 3px solid var(--cat);
+  border-radius: 3px;
+  background: var(--cat-bg);
+  color: #1f2937;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.calendar-chip.completed {
+  color: var(--color-faint);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.calendar-more {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.calendar-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.calendar-undated {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* 여러 날짜 선택: 고른 날짜 목록, 선택 해제·토글 버튼 */
+.calendar-summary {
+  align-items: center;
+}
+
+.calendar-picked {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.calendar-summary .calendar-nav {
+  font-size: 13px;
+}
+
+/* 토글 버튼은 안내 줄 오른쪽 끝 */
+.calendar-multi {
+  margin-left: auto;
+}
+
+.calendar-multi[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.calendar-multi[aria-pressed="true"]:hover {
+  background: var(--color-primary);
+  opacity: 0.9;
+}
+
+/* 여러 날짜 선택 중에는 마감일 입력을 끔, 시간 입력은 마감일이 없으면 끔 */
+#todo-due:disabled,
+#todo-time:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 시간 입력: 입력 영역과 편집 모드 */
+.todo-form input[type="time"] {
+  flex: 0 0 auto;
+  color: #374151;
+}
+
+.edit-time {
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* 일과 묶음 영역 (캘린더 보기에서만) */
+.routines {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.routines[hidden] {
+  display: none;
+}
+
+.routines-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.routines-title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-heading);
+}
+
+.routines-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.routine-button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.routine-button:hover {
+  background: #f3f4f6;
+}
+
+.routine-button.primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.routine-button.primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.routine-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.routine-apply,
+.routine-actions,
+.routine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.routine-select,
+.routine-name,
+.routine-time,
+.routine-text,
+.routine-category {
+  min-width: 0;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.edit-time:focus,
+.routine-select:focus,
+.routine-name:focus,
+.routine-time:focus,
+.routine-text:focus,
+.routine-category:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.routine-select {
+  flex: 1 1 100%;
+}
+
+/* 고른 묶음 미리 보기: 시간 + 내용, 카테고리 색 띠 */
+.routine-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.routine-preview-item {
+  display: flex;
+  gap: 8px;
+  padding: 2px 6px;
+  border-left: 3px solid var(--cat);
+  border-radius: 3px;
+  background: var(--cat-bg);
+  overflow-wrap: anywhere;
+}
+
+.routine-preview-time {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 묶음 편집 */
+.routine-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.routine-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-time {
+  flex: 0 0 auto;
+}
+
+.routine-text {
+  flex: 1 1 80px;
+}
+
+.routine-remove {
+  padding: 6px 9px;
+}
+
+.routine-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+/* 할 일 목록 */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--cat, var(--color-border));
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* 항목에 마우스를 올리면 카테고리 색으로 살짝 물듦 */
+.todo-item:hover {
+  background: linear-gradient(90deg, var(--cat-bg, #fff) 0%, #fff 40%);
+}
+
+/* 편집 중인 항목은 카테고리 색 테두리 */
+.todo-item.editing {
+  border-color: var(--cat, var(--color-primary));
+}
+
+/* 완료 항목은 색 띠를 흐리게 */
+.todo-item.completed {
+  border-left-color: #d1d5db;
+  background: #fafafa;
+  box-shadow: none;
+}
+
+/* 항목 가운데: 내용 + 아래 줄 배지 */
+.todo-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 긴 텍스트 줄바꿈 (한글은 단어 단위, 너무 긴 단어·URL은 강제로) */
+.todo-text {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.todo-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* 카테고리 라벨 */
+.category {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.category-work {
+  background: var(--color-work-bg);
+  color: var(--color-work);
+}
+
+.category-personal {
+  background: var(--color-personal-bg);
+  color: var(--color-personal);
+}
+
+.category-study {
+  background: var(--color-study-bg);
+  color: var(--color-study);
+}
+
+/* 중요도·마감일 배지 공통 */
+.badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.importance-high {
+  background: var(--color-importance-high-bg);
+  color: var(--color-importance-high);
+}
+
+.importance-medium {
+  background: var(--color-importance-medium-bg);
+  color: var(--color-importance-medium);
+}
+
+.importance-low {
+  background: var(--color-importance-low-bg);
+  color: var(--color-importance-low);
+}
+
+/* 완료 항목: 취소선 + 흐린 색 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-faint);
+}
+
+.todo-item.completed .category,
+.todo-item.completed .badge {
+  opacity: 0.5;
+}
+
+/* 항목 버튼 (수정·삭제·저장·취소) */
+.item-button {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.item-button:hover {
+  background: #f3f4f6;
+}
+
+.item-button-delete {
+  color: var(--color-danger);
+}
+
+.item-button-save {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.item-button-save:hover {
+  background: var(--color-primary-hover);
+}
+
+/* 마감일 배지: 지난 날짜만 빨간색 강조, 완료 항목은 흐리게 */
+.due-badge {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: #374151;
+}
+
+.due-overdue {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.due-today {
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
+}
+
+.due-done {
+  color: var(--color-faint);
+}
+
+/* 편집 모드 */
+.edit-text,
+.edit-category,
+.edit-importance,
+.edit-due {
+  padding: 6px 8px;
+}
+
+.edit-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 필터링된 목록이 비었을 때 */
+.empty-message {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--color-faint);
+}
+
+/* 목록 하단: 완료 항목 삭제 */
+.list-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.clear-completed {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+.clear-completed:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.clear-completed:disabled {
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+/* 하단 안내 */
+.app-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-faint);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* 내보내기·가져오기 */
+.data-tools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.data-button {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.data-button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.data-button:disabled {
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+.app-footer .data-status {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+.app-footer .data-status.error {
+  color: var(--color-danger);
+}
+
+/* 좁은 화면 (375px 등) */
+@media (max-width: 480px) {
+  .app {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .todo-form input,
+  .todo-form select,
+  .todo-form button {
+    padding: 10px 8px;
+  }
+
+  /* 입력 영역 두 줄: 1줄 내용 + 추가 버튼, 2줄 카테고리·중요도·마감일 */
+  .todo-form {
+    flex-wrap: wrap;
+  }
+
+  .todo-form #todo-input {
+    flex: 1 1 calc(100% - 68px);
+  }
+
+  .todo-form button {
+    order: 1;
+    width: 60px;
+  }
+
+  .todo-form select,
+  .todo-form input[type="date"] {
+    order: 2;
+  }
+
+  .todo-form input[type="date"] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* 시간까지 들어가면 카테고리·중요도 한 줄, 마감일·시간 한 줄 */
+  .todo-form select {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+
+  .todo-form input[type="date"],
+  .todo-form input[type="time"] {
+    order: 2;
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+  }
+
+  .todo-item.editing .edit-time {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
+  .routine-time {
+    flex: 1 1 100px;
+  }
+
+  .routine-text {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  .progress {
+    padding: 12px;
+  }
+
+  .progress-categories {
+    gap: 8px;
+  }
+
+  .filter-tab {
+    padding: 8px;
+  }
+
+  /* 보기 전환은 필터 탭 위 별도 줄 오른편, 필터 탭은 그 아래 한 줄 전체 */
+  .view-switch {
+    order: -1;
+    margin-left: auto;
+  }
+
+  .filters {
+    flex-basis: 100%;
+    gap: 2px;
+  }
+
+  /* 캘린더: 좁은 칸에서는 칩을 색 점으로 */
+  .calendar {
+    padding: 8px;
+  }
+
+  .calendar-grid {
+    gap: 2px;
+  }
+
+  .calendar-day {
+    align-items: center;
+    min-height: 52px;
+    padding: 3px 2px;
+  }
+
+  .calendar-day.selected {
+    padding: 2px 1px;
+  }
+
+  .calendar-items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .calendar-chip {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--cat);
+    font-size: 0;
+  }
+
+  .calendar-more {
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .calendar-holiday {
+    font-size: 9px;
+    letter-spacing: -0.03em;
+  }
+
+  .todo-item {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .item-button {
+    padding: 4px 8px;
+  }
+
+  /* 편집 모드: 입력창은 한 줄 전체, 선택 상자·버튼은 다음 줄 */
+  .todo-item.editing {
+    flex-wrap: wrap;
+  }
+
+  .todo-item.editing .edit-text {
+    flex-basis: 100%;
+  }
+
+  .todo-item.editing .edit-due {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+}
