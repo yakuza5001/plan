@@ -39,6 +39,9 @@ const STORAGE_KEY = 'todo-app:v1:todos';
 const FILTER_KEY = 'todo-app:v1:filter';
 const VIEW_KEY = 'todo-app:v1:view';
 const ROUTINES_KEY = 'todo-app:v1:routines';
+// 직접 고른 화면 ('mobile' | 'web', 없으면 화면 크기로 자동), index.html의 자동 전환 스크립트와 같은 키
+const LAYOUT_KEY = 'todo-app:v1:layout';
+const WIDE_SCREEN_QUERY = '(min-width: 1024px)';
 const ROUTINE_NAME_MAX = 30;
 const ROUTINE_ITEM_MAX = 30;
 const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -73,6 +76,7 @@ const categoryEl = document.getElementById('todo-category');
 const dueEl = document.getElementById('todo-due');
 const timeEl = document.getElementById('todo-time');
 const routinesEl = document.getElementById('routines');
+const layoutLinkEl = document.getElementById('layout-link');
 const importanceEl = document.getElementById('todo-importance');
 const listEl = document.getElementById('todo-list');
 const progressEl = document.getElementById('progress');
@@ -190,6 +194,15 @@ function writeStorage(key, value) {
     localStorage.setItem(key, value);
   } catch (error) {
     console.warn('localStorage에 저장하지 못했습니다.', error);
+  }
+}
+
+// localStorage 지우기 (실패해도 앱은 계속 동작)
+function removeStorage(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.warn('localStorage에서 지우지 못했습니다.', error);
   }
 }
 
@@ -1788,6 +1801,16 @@ clearCompletedEl.addEventListener('click', () => {
 
 // 내보내기 버튼
 exportButtonEl.addEventListener('click', exportTodos);
+
+// 화면 전환 링크: 고른 화면을 기억하고 이동 (화면 크기에 맞는 쪽을 고르면 기억을 지워 자동 전환으로 되돌림)
+if (layoutLinkEl) {
+  layoutLinkEl.addEventListener('click', () => {
+    const target = layoutLinkEl.dataset.layout;
+    const auto = window.matchMedia(WIDE_SCREEN_QUERY).matches ? 'web' : 'mobile';
+    if (target === auto) removeStorage(LAYOUT_KEY);
+    else writeStorage(LAYOUT_KEY, target);
+  });
+}
 
 // 가져오기 버튼 → 숨겨진 파일 선택 창 열기
 importButtonEl.addEventListener('click', () => {

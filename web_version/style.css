@@ -1092,6 +1092,18 @@ input[type="checkbox"]:focus-visible {
   cursor: not-allowed;
 }
 
+/* 화면 전환 링크 (모바일 ↔ PC) */
+.layout-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+.layout-link:hover {
+  color: var(--color-primary-hover);
+}
+
 .app-footer .data-status {
   margin-top: 8px;
   color: var(--color-muted);

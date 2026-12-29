@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>할 일 관리</title>
+  <script>
+    // 화면 자동 전환: 직접 고른 화면이 없고 화면이 넓으면(1024px 이상) 데스크톱용으로 이동
+    // (키 이름은 app.js의 LAYOUT_KEY와 같음)
+    (() => {
+      let layout = null;
+      try {
+        layout = localStorage.getItem('todo-app:v1:layout');
+      } catch (error) {}
+      if (layout === 'web' || (layout !== 'mobile' && window.matchMedia('(min-width: 1024px)').matches)) {
+        location.replace('web_version/index.html');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -67,6 +80,7 @@
         <button id="import-button" class="data-button" type="button">가져오기</button>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
+      <a id="layout-link" class="layout-link" href="web_version/index.html" data-layout="web">PC 화면으로 보기</a>
       <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
     </footer>
   </main>
